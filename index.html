@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4fc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أنا أقدر">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>أنا أقدر | Ana Aqdar</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f7f4fc;--sf:#fff;--tx:#2b2142;--mu:#6e6488;--pr:#7a5af8;--pr2:#ece6ff;--ok:#2fa36b;--gd:#f5b82e;--ln:#e5ddf5;--r:22px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17122a;--sf:#241c3d;--tx:#f1ecff;--mu:#a99fc6;--pr:#9d85ff;--pr2:#33295a;--ln:#392f5e}}
+:root[data-theme="dark"]{--bg:#17122a;--sf:#241c3d;--tx:#f1ecff;--mu:#a99fc6;--pr:#9d85ff;--pr2:#33295a;--ln:#392f5e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-size:17px}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+#app{max-width:520px;margin:0 auto;padding:12px 14px 96px}
+header{display:flex;align-items:center;gap:8px;padding:6px 2px 12px}
+header .av{font-size:34px}header h1{font-size:22px;flex:1}
+.chip{background:var(--sf);border:1px solid var(--ln);border-radius:99px;padding:6px 12px;font-weight:700;font-size:15px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.hero{background:var(--pr);color:#fff;border:0}.hero p{margin:4px 0 0;opacity:.92}.hero h2{font-size:26px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px}
+.tile{background:var(--sf);border:2px solid var(--ln);border-radius:var(--r);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;min-height:112px;justify-content:center;position:relative;text-align:center}
+.tile:active{transform:scale(.96);border-color:var(--pr)}
+.tile .e{font-size:42px;line-height:1}
+.tile.lock{opacity:.55}.tile.lock::after{content:"🔒";position:absolute;top:8px;inset-inline-start:10px;font-size:16px}
+.tile.add{border-style:dashed;color:var(--pr)}
+.sub{color:var(--mu);font-size:15px;margin:2px 0 12px}
+nav{position:fixed;inset:auto 0 0 0;background:var(--sf);border-top:1px solid var(--ln);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav div{display:flex;width:100%;max-width:520px;gap:2px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;font-size:12px;color:var(--mu);font-weight:500}
+nav button span{font-size:22px}nav button.on{background:var(--pr2);color:var(--pr);font-weight:700}
+.step{display:flex;align-items:center;gap:12px;padding:12px;border:2px solid var(--ln);border-radius:18px;margin-bottom:10px;background:var(--sf);width:100%;text-align:start}
+.step .e{font-size:30px}.step b{flex:1}
+.step .ck{width:30px;height:30px;border-radius:50%;border:2px solid var(--ln);display:grid;place-items:center;font-size:18px}
+.step.done{background:var(--pr2);border-color:var(--ok)}.step.done .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.bar{height:12px;background:var(--pr2);border-radius:9px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--gd);border-radius:9px;transition:width .4s}
+.btn{background:var(--pr);color:#fff;border-radius:16px;padding:13px 18px;font-weight:700;width:100%;margin-top:8px;display:block;text-align:center}
+.btn.alt{background:var(--pr2);color:var(--pr)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}.row:last-child{border:0}
+input[type=text],input[type=number],select{width:100%;font:inherit;padding:12px;border-radius:14px;border:2px solid var(--ln);background:var(--bg);color:var(--tx);margin:6px 0}
+label{font-weight:700;font-size:15px}
+.seg{display:flex;gap:8px;margin:6px 0 12px}.seg button{flex:1;padding:11px 4px;border-radius:14px;border:2px solid var(--ln);font-weight:700;background:var(--sf)}
+.seg .on{border-color:var(--pr);background:var(--pr2);color:var(--pr)}.seg.big button{font-size:30px}
+.ov{position:fixed;inset:0;background:rgba(20,10,40,.55);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{background:var(--bg);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:92%;overflow-y:auto}
+.plan{display:block;width:100%;text-align:start;background:var(--sf);border:2px solid var(--ln);border-radius:18px;padding:14px;margin-bottom:10px;position:relative}
+.plan.best{border-color:var(--pr)}
+.plan em{position:absolute;top:-10px;inset-inline-end:12px;background:var(--gd);color:#3a2b00;font-style:normal;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px}
+.plan b{font-size:18px}.plan small{display:block;color:var(--mu)}
+ul.f{padding-inline-start:20px;margin:8px 0;line-height:1.9}
+.warn{background:#fff3d6;color:#5a4300;border-radius:14px;padding:10px 12px;font-size:14px;margin:6px 0}
+.rep{display:flex;gap:8px;align-items:center;margin:6px 0}.rep span{min-width:90px}.rep i{height:10px;background:var(--pr);border-radius:6px;display:block}
+.toast{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:20;font-weight:700}
+.story{text-align:center}.story .big{font-size:96px;line-height:1.1}.story p{font-size:22px;line-height:1.8;margin:12px 0}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mem button{aspect-ratio:1;border-radius:18px;background:var(--pr);color:#fff;font-size:34px;border:0}.mem .up{background:var(--sf);border:2px solid var(--ln)}.mem .ok{background:var(--pr2);border:2px solid var(--ok)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pick button{aspect-ratio:1;background:var(--sf);border:2px solid var(--ln);border-radius:20px;font-size:48px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav><div id="nav"></div></nav>
+<script>
+var TODAY=new Date().toISOString().slice(0,10);
+var S={lang:"ar",g:"",av:"",name:"",stars:0,premium:"",rate:0.85,v:{ar:"",en:""},steps:null,cs:0,custom:[],done:{},log:{}};
+var tab="home",SI=null,SP=0,GM=null,M=null,LG=null;
+function en(){return S.lang=="en"}
+function L(a,b){return en()?b:a}
+function G(t){return t.replace(/\{(.?)ة\}/,function(m,d){return S.g=="girl"?d+"ة":""})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(s){return document.querySelector(s)}
+function O(e,a,s,n){return{e:e,a:a,s:s,en:n}}
+var NEEDS=[O("💧","أريد ماء","أُرِيدُ مَاءً","I want water"),O("🍽️","أنا جائع{ة}","أَنَا جَائِع{َة}","I am hungry"),O("🚻","أريد دورة المياه","أُرِيدُ دَوْرَةَ الْمِيَاه","I need the bathroom"),O("🙏","أحتاج مساعدة","أَحْتَاجُ مُسَاعَدَة","I need help"),O("🤗","أريد حضنًا","أُرِيدُ حِضْنًا","I want a hug"),O("🛑","توقف من فضلك","تَوَقَّفْ مِنْ فَضْلِك","Stop please"),O("😴","أنا متعب{ة}","أَنَا مُتْعَب{َة}","I am tired"),O("🎮","أريد أن ألعب","أُرِيدُ أَنْ أَلْعَب","I want to play"),O("🏠","أريد العودة للبيت","أُرِيدُ الْعَوْدَةَ لِلْبَيْت","I want to go home"),O("🔇","المكان مزعج","الْمَكَانُ مُزْعِج","It is too noisy"),O("💊","أشعر بألم","أَشْعُرُ بِأَلَم","I feel pain"),O("🧸","أريد لعبتي","أُرِيدُ لُعْبَتِي","I want my toy")];
+var FEEL=[O("😊","سعيد{ة}","أَنَا سَعِيد{َة}","I feel happy"),O("😢","حزين{ة}","أَنَا حَزِين{َة}","I feel sad"),O("😠","غاضب{ة}","أَنَا غَاضِب{َة}","I feel angry"),O("😨","خائف{ة}","أَنَا خَائِف{َة}","I feel scared"),O("😴","متعب{ة}","أَنَا مُتْعَب{َة}","I feel tired"),O("🤩","متحمس{ة}","أَنَا مُتَحَمِّس{َة}","I feel excited")];
+var FREE_N=6;
+var STEPS=[["🪥","أنظف أسناني","I brush my teeth"],["👕","ألبس ملابسي","I get dressed"],["🍳","أتناول الفطور","I eat breakfast"],["🎒","أجهز حقيبتي","I pack my bag"],["📖","أقرأ قليلًا","I read a little"],["🌙","أنام في موعدي","I sleep on time"]];
+var GIRL=[["🎀","أرتب غرفتي ودماي","I tidy my room and dolls"],["💐","أساعد ماما","I help mom"]],BOY=[["⚽","أرتب ألعابي وسياراتي","I tidy my toys and cars"],["🔧","أساعد بابا","I help dad"]];
+var AV={girl:["👧","👩‍🦰","🧕","👸"],boy:["👦","🧑‍🚀","🦸","🤴"]};
+var STORIES=[["🧸","الصديق الجديد","The New Friend",[["ذهبتُ إلى الحديقة ورأيتُ طفلًا يجلس وحده.","I went to the park and saw a child sitting alone."],["قلتُ له: مرحبًا، هل تريد أن نلعب معًا؟","I said: Hello, do you want to play together?"],["ابتسم وقال: نعم! وصرنا أصدقاء.","He smiled and said: Yes! We became friends."]]],
+["🧗","أنا أحاول","I Keep Trying",[["كان البرج الذي بنيتُه يسقط كل مرة.","My tower kept falling every time."],["أخذتُ نفسًا عميقًا وحاولتُ من جديد.","I took a deep breath and tried again."],["وقف البرج عاليًا! أنا أقدر.","The tower stood tall! I can do it."]]],
+["🌈","عندما أغضب","When I Feel Angry",[["شعرتُ بالغضب لأن لعبتي انكسرت.","I felt angry because my toy broke."],["تنفستُ ببطء وعددتُ إلى خمسة.","I breathed slowly and counted to five."],["هدأتُ وطلبتُ المساعدة. أشعر بتحسن.","I calmed down and asked for help. I feel better."]]]];
+var WORDS=[["🍎","تفاحة","apple"],["🚗","سيارة","car"],["🐱","قطة","cat"],["🌞","شمس","sun"],["🐟","سمكة","fish"],["🌸","وردة","flower"],["⚽","كرة","ball"],["🍌","موزة","banana"]];
+var PN={m:["شهري","Monthly"],y:["سنوي","Yearly"],l:["مدى الحياة","Lifetime"]};
+function load(){try{var r=localStorage.getItem("aqdar2");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}if(S.g&&!S.steps)setSteps()}
+function save(){try{localStorage.setItem("aqdar2",JSON.stringify(S))}catch(e){}}
+function setSteps(){S.steps=STEPS.concat(S.g=="girl"?GIRL:BOY).map(function(s,i){return{id:i,e:s[0],t:s[1],en:s[2]}})}
+function vs(){try{return speechSynthesis.getVoices()}catch(e){return[]}}
+function vl(l){return vs().filter(function(v){return v.lang.toLowerCase().replace("_","-").indexOf(l)==0})}
+function sc(v){var n=v.name.toLowerCase(),s=0;if(/neural|natural|enhanced|premium|google|siri|majed|tarik|laila|hoda|zariyah/.test(n))s+=5;if(v.localService)s+=1;if(v.lang.toLowerCase().replace("_","-")=="ar-sa")s+=2;return s}
+function pick(l){var a=vl(l),k=S.v[l],f=vs().filter(function(v){return v.name==k})[0];return f||a.sort(function(x,y){return sc(y)-sc(x)})[0]}
+var AU=null;function hs(t){var b=new TextEncoder().encode(t),h=2166136261;for(var i=0;i<b.length;i++){h^=b[i];h=Math.imul(h,16777619)>>>0}return h.toString(16)}
+function tts(l,t){if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast(L("المتصفح لا يدعم النطق. افتح الرابط في Chrome أو Safari","Speech not supported here. Open this link in Chrome or Safari"));return}var v=pick(l);if(!v&&l=="ar")toast(L("لا يوجد صوت عربي على جهازك","No Arabic voice on this device"));try{var u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:(l=="ar"?"ar-SA":"en-US");if(v)u.voice=v;u.rate=S.rate;u.volume=1;u.onerror=function(ev){if(ev.error!="interrupted"&&ev.error!="canceled")toast((en()?"Speech error: ":"خطأ في النطق: ")+ev.error)};if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(x){}}
+function say(a,e,force){var l=force||(en()?"en":"ar"),t=l=="en"?(e||a):a,fb=false,k=l+"_"+hs(t);function f(){if(!fb){fb=true;tts(l,t)}}try{if(AU)AU.pause();if(window.AUDIO&&AUDIO[k]){AU=new Audio(AUDIO[k]);AU.onerror=f;var p=AU.play();if(p&&p.catch)p.catch(f)}else f()}catch(x){f()}}
+function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
+function bump(t){S.log[t]=(S.log[t]||0)+1;save()}
+function doneToday(){return S.done[TODAY]||[]}
+function allNeeds(){return NEEDS.concat(S.custom.map(function(c){return O(c.e,c.t,c.t,c.t)}))}
+function avatar(){return S.av||(S.g=="girl"?"👧":"👦")}
+function nav(){var T=[["home","🏠","الرئيسية","Home"],["talk","💬","تواصل","Talk"],["stories","📚","قصص","Stories"],["games","🎮","ألعاب","Games"],["steps","✅","مهام","Tasks"]];
+$("#nav").innerHTML=T.map(function(t){return'<button data-t="'+t[0]+'" class="'+(tab==t[0]?"on":"")+'"><span>'+t[1]+"</span>"+L(t[2],t[3])+"</button>"}).join("");
+$("#nav").onclick=function(e){var b=e.target.closest("button");if(b){tab=b.dataset.t;SI=null;GM=null;draw()}}}
+function tile(o,k,i,lk){var t=G(L(o.a,o.en));return'<button class="tile'+(lk?" lock":"")+'" data-k="'+k+'" data-i="'+i+'"><span class="e">'+o.e+"</span>"+esc(t)+"</button>"}
+function draw(){document.documentElement.lang=S.lang;document.documentElement.dir=en()?"ltr":"rtl";
+var h='<header><span class="av">'+avatar()+"</span><h1>"+L("أنا أقدر","Ana Aqdar")+'</h1><span class="chip">⭐ '+S.stars+'</span><button class="chip" id="lg" aria-label="Language">'+L("EN","ع")+'</button><button class="chip" id="par" aria-label="'+L("إعدادات الأسرة","Family settings")+'">⚙️</button></header>',b="";
+if(tab=="home"){var d=doneToday().length,n=S.steps?S.steps.length:1,p=Math.round(d/n*100)||0;
+b='<div class="card hero"><h2>'+L("أهلًا ","Hi ")+esc(S.name||L("يا بطل"+(S.g=="girl"?"ة":""),"champ"))+'! 👋</h2><p>'+L("اضغط على أي بطاقة وسأنطق عنك.","Tap any card and I will speak for you.")+'</p></div>'+
+'<div class="card"><h3>'+L("مهامك اليوم","Your tasks today")+'</h3><div class="bar"><i style="width:'+p+'%"></i></div><p class="sub" style="margin:8px 0 0">'+L("أنجزت "+d+" من "+n,"Done "+d+" of "+n)+'</p></div>'+
+'<h3 style="margin:6px 0 10px">'+L("أحتاج سريعًا","Quick needs")+'</h3><div class="grid">'+[0,1,2,3].map(function(i){return tile(NEEDS[i],"n",i)}).join("")+"</div>"+
+'<div class="grid"><button class="tile" data-go="stories"><span class="e">📚</span>'+L("اقرأ قصة","Read a story")+'</button><button class="tile" data-go="games"><span class="e">🎮</span>'+L("العب","Play")+"</button></div>"+
+(S.premium?"":'<div class="card" style="background:var(--pr2)"><h3>✨ '+L("أنا أقدر بلس","Ana Aqdar Plus")+'</h3><p class="sub">'+L("قصص وبطاقات بلا حدود وتقارير للأهل.","Unlimited stories, cards and parent reports.")+'</p><button class="btn" id="up">'+L("جرّب 7 أيام مجانًا","Try free for 7 days")+"</button></div>")}
+if(tab=="talk"){var A=allNeeds();b="<h2>"+L("احتياجاتي","My needs")+'</h2><p class="sub">'+L("اضغط ليُنطق عنك.","Tap to speak.")+'</p><div class="grid">'+A.map(function(o,i){return tile(o,"n",i,!S.premium&&i>=FREE_N&&i<NEEDS.length)}).join("")+'<button class="tile add" id="add"><span class="e">＋</span>'+L("بطاقة جديدة","New card")+'</button></div><h2>'+L("مشاعري","My feelings")+'</h2><p class="sub">'+L("كيف تشعر الآن؟","How do you feel?")+'</p><div class="grid">'+FEEL.map(function(o,i){return tile(o,"f",i)}).join("")+"</div>"}
+if(tab=="stories"){if(SI===null){b="<h2>"+L("قصص","Stories")+'</h2><p class="sub">'+L("اقرأ واسمع.","Read and listen.")+"</p>"+STORIES.map(function(s,i){return'<button class="step" data-st="'+i+'"><span class="e">'+s[0]+"</span><b>"+L(s[1],s[2])+"</b><span>"+(!S.premium&&i>0?"🔒":"▶")+"</span></button>"}).join("")}
+else{var s=STORIES[SI],pg=s[3][SP];b='<div class="card story"><div class="big">'+s[0]+"</div><h3>"+L(s[1],s[2])+"</h3><p>"+L(pg[0],pg[1])+'</p><button class="btn" data-sp="1">🔊 '+L("اسمع","Listen")+'</button><div class="seg" style="margin-top:12px">'+(SP>0?'<button data-pg="-1">'+L("السابق","Back")+"</button>":"")+(SP<s[3].length-1?'<button data-pg="1" class="on">'+L("التالي","Next")+"</button>":'<button data-fin="1" class="on">⭐ '+L("انتهت","Finish")+"</button>")+"</div></div>"}}
+if(tab=="games"){if(!GM){b="<h2>"+L("ألعاب","Games")+'</h2><p class="sub">'+L("العب وتعلّم.","Play and learn.")+'</p><button class="step" data-g="mem"><span class="e">🃏</span><b>'+L("لعبة الذاكرة","Memory match")+'</b><span>▶</span></button><button class="step" data-g="listen"><span class="e">👂</span><b>'+L("اسمع واختر","Listen and pick")+"</b><span>▶</span></button>"+[['count','🔢','عدّ واختر','Count and pick'],['color','🎨','لعبة الألوان','Colors'],['emo','😊','أي شعور؟','Which feeling?']].map(function(q){return'<button class="step" data-g="'+q[0]+'"><span class="e">'+q[1]+'</span><b>'+L(q[2],q[3])+'</b><span>▶</span></button>'}).join('')}
+else if(GM=="mem"){b='<div class="seg"><button data-g="back">'+L("رجوع","Back")+"</button></div><p class=\"sub\">"+L("حركات: ","Moves: ")+M.mv+'</p><div class="mem">'+M.c.map(function(c,i){var m=M.m.indexOf(i)>-1,o=M.o.indexOf(i)>-1;return'<button data-m="'+i+'" class="'+(m?"ok":o?"up":"")+'" aria-label="card">'+(m||o?c:"❓")+"</button>"}).join("")+"</div>"+(M.m.length==12?'<button class="btn" data-g="mem">'+L("العب مرة أخرى","Play again")+"</button>":"")}
+else if(GM!="listen"){b=qHTML()}
+else{b='<div class="seg"><button data-g="back">'+L("رجوع","Back")+'</button></div><p class="sub">'+L("أين الصورة التي سمعتها؟","Which picture did you hear?")+'</p><div class="pick">'+LG.o.map(function(w){return'<button data-l="'+w[0]+'">'+w[0]+"</button>"}).join("")+'</div><button class="btn alt" data-g="again">🔊 '+L("أعد الكلمة","Hear again")+"</button>"}}
+if(tab=="steps"&&S.steps){var D=doneToday();b="<h2>"+L("مهامي اليوم","My tasks today")+'</h2><p class="sub">'+L("كل مهمة تمنحك نجمة ⭐","Every task earns a star ⭐")+"</p>"+S.steps.map(function(s){var k=D.indexOf(s.id)>-1;return'<button class="step'+(k?" done":"")+'" data-s="'+s.id+'"><span class="e">'+s.e+"</span><b>"+esc(L(s.t,s.en||s.t))+'</b><span class="ck">'+(k?"✓":"")+"</span></button>"}).join("")+'<button class="btn alt" id="addstep">＋ '+L("أضف مهمة","Add task")+"</button>"}
+$("#app").innerHTML=h+b;nav()}
+var Q=null,CL=[['🔴','أحمر','red'],['🟡','أصفر','yellow'],['🔵','أزرق','blue'],['🟢','أخضر','green'],['🟠','برتقالي','orange'],['🟣','بنفسجي','purple']],OBJ=['🍎','⭐','🚗','🐟','🌸'];
+function sh(a){return a.slice().sort(function(){return Math.random()-.5})}
+function newQ(){var k=GM,t;
+if(k=='count'){var n=1+Math.floor(Math.random()*5),o=[n],e=OBJ[Math.floor(Math.random()*OBJ.length)];while(o.length<3){var x=1+Math.floor(Math.random()*5);if(o.indexOf(x)<0)o.push(x)}Q={show:e.repeat(n),p:['كم عددها؟','How many?'],s:['كَمْ عَدَدُهَا؟','How many?'],ans:String(n),o:sh(o).map(function(x){return[String(x),String(x)]}),big:1}}
+if(k=='color'){var c=sh(CL).slice(0,3);t=c[0];Q={show:'🎨',p:['أين اللون '+t[1]+'؟','Where is the color '+t[2]+'?'],s:[t[1],t[2]],ans:t[0],o:sh(c).map(function(x){return[x[0],x[0],L(x[1],x[2])]}),big:1}}
+if(k=='emo'){var f=sh(FEEL).slice(0,3);t=f[0];Q={show:t.e,p:['كيف يشعر؟','How does he feel?'],s:['كَيْفَ يَشْعُر؟','How does he feel?'],ans:t.e,o:sh(f).map(function(x){return[x.e,G(L(x.a,x.en.replace('I feel ','')))]}),big:0}}
+say(Q.s[0],Q.s[1])}
+function qHTML(){return'<div class="seg"><button data-g="back">'+L('رجوع','Back')+'</button></div><div class="story" style="font-size:64px;line-height:1.3;margin:8px 0">'+Q.show+'</div><p class="sub" style="text-align:center">'+L(Q.p[0],Q.p[1])+'</p><div class="pick">'+Q.o.map(function(w){return'<button data-q="'+esc(w[0])+'" aria-label="'+esc(w[2]||w[1])+'"'+(Q.big?'':' style="font-size:19px;font-weight:700"')+'>'+w[1]+'</button>'}).join('')+'</div><button class="btn alt" data-g="qagain">🔊 '+L('أعد','Hear again')+'</button>'}
+function newMem(){var set=S.g=="girl"?["🎀","🦄","🧸","👑","🌸","🧁"]:["🚗","⚽","🚀","🦖","🤖","🚒"];M={c:set.concat(set).sort(function(){return Math.random()-.5}),o:[],m:[],mv:0,lock:false}}
+function newListen(){var w=WORDS.slice().sort(function(){return Math.random()-.5}).slice(0,3);LG={t:w[0],o:w.slice().sort(function(){return Math.random()-.5})};say(w[0][1],w[0][2])}
+function memTap(i){if(M.lock||M.o.indexOf(i)>-1||M.m.indexOf(i)>-1)return;M.o.push(i);if(M.o.length==2){M.mv++;var a=M.o[0],b=M.o[1];if(M.c[a]==M.c[b]){M.m.push(a,b);M.o=[];if(M.m.length==12){S.stars+=3;save();say("أَحْسَنْت! فُزْت","Great job! You won");toast("⭐⭐⭐")}}else{M.lock=true;draw();setTimeout(function(){M.o=[];M.lock=false;draw()},800);return}}draw()}
+document.addEventListener("click",function(e){var t=e.target.closest("#app button");if(!t||t.closest(".ov"))return;var d=t.dataset;
+if(t.id=="par")return gate();if(t.id=="lg"){S.lang=en()?"ar":"en";save();return draw()}
+if(t.id=="up")return paywall();if(t.id=="add")return S.premium?addItem(0):paywall();if(t.id=="addstep")return gate(function(){addItem(1)});
+if(d.go){tab=d.go;return draw()}
+if(d.s!==undefined){var id=+d.s,D=S.done[TODAY]=doneToday(),i=D.indexOf(id);if(i<0){D.push(id);S.stars++;say("أَحْسَنْت","Well done");toast("⭐ +1")}else{D.splice(i,1);S.stars=Math.max(0,S.stars-1)}save();return draw()}
+if(d.st!==undefined){if(!S.premium&&+d.st>0)return paywall();SI=+d.st;SP=0;return draw()}
+if(d.sp){var pg=STORIES[SI][3][SP];return say(pg[0],pg[1])}
+if(d.pg){SP+=+d.pg;draw();var q=STORIES[SI][3][SP];return say(q[0],q[1])}
+if(d.fin){S.stars+=2;save();toast("⭐⭐");SI=null;return draw()}
+if(d.g){if(d.g=="back")GM=null;else if(d.g=="mem"){GM="mem";newMem()}else if(d.g=="listen"){GM="listen";newListen()}else if(['count','color','emo'].indexOf(d.g)>-1){GM=d.g;newQ()}else if(d.g=="qagain")say(Q.s[0],Q.s[1]);else say(LG.t[1],LG.t[2]);return draw()}
+if(d.m!==undefined)return memTap(+d.m);
+if(d.q!==undefined){if(d.q==Q.ans){S.stars++;save();say('أَحْسَنْت','Great');toast('⭐ +1');newQ()}else{say('حَاوِلْ مَرَّةً أُخْرَى','Try again');toast(L('حاول مرة أخرى','Try again'))}return draw()}
+if(d.l){if(d.l==LG.t[0]){S.stars++;save();say("أَحْسَنْت","Great");toast("⭐ +1");newListen()}else{say("حَاوِلْ مَرَّةً أُخْرَى","Try again");toast(L("حاول مرة أخرى","Try again"))}return draw()}
+if(d.k){if(t.classList.contains("lock"))return paywall();var o=(d.k=="f"?FEEL:allNeeds())[+d.i];say(G(o.s),o.en);bump(G(L(o.a,o.en)))}});
+function ov(html,keep){var o=document.createElement("div");o.className="ov";o.innerHTML='<div class="sheet">'+html+"</div>";if(!keep)o.onclick=function(e){if(e.target==o)o.remove()};document.body.appendChild(o);return o}
+function onboard(){var o=ov('<h2>مرحبًا! Welcome 💜</h2><p class="sub">من يستخدم التطبيق؟ · Who is using the app?</p><div class="seg big"><button data-g="girl">👧<br><small>بنت · Girl</small></button><button data-g="boy">👦<br><small>ولد · Boy</small></button></div><div class="seg"><button data-l="ar" class="on">العربية</button><button data-l="en">English</button></div>',1);var g="";
+o.onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.l){S.lang=b.dataset.l;o.querySelectorAll("[data-l]").forEach(function(x){x.classList.toggle("on",x==b)})}if(b.dataset.g){S.g=b.dataset.g;S.av="";setSteps();save();o.remove();draw()}}}
+function gate(fn){var x=2+Math.floor(Math.random()*8),y=3+Math.floor(Math.random()*7);
+var o=ov("<h2>"+L("للأهل فقط 🔐","Parents only 🔐")+'</h2><p class="sub">'+L("كم يساوي "+x+" × "+y+"؟","What is "+x+" × "+y+"?")+'</p><input type="number" inputmode="numeric" id="ans"><button class="btn" id="go">'+L("فتح","Open")+"</button>");
+o.querySelector("#go").onclick=function(){if(+o.querySelector("#ans").value==x*y){o.remove();(fn||settings)()}else toast(L("إجابة غير صحيحة","Wrong answer"))}}
+function vsel(l){var all=vs();if(!all.length)return'<div class="warn">'+L("المتصفح لا يعرض أي أصوات (العدد 0). غالبًا بسبب فتح الرابط داخل تطبيق. افتحه مباشرة في Safari أو Chrome ثم أغلق هذه النافذة وافتحها من جديد.","The browser shows no voices (0). Usually because the link was opened inside an app. Open it directly in Safari or Chrome, then reopen this window.")+'</div>';if(!vl(l).length)return'<div class="warn">'+L("لم يجد المتصفح صوتًا لهذه اللغة، لكنه وجد "+all.length+" صوتًا. اختر أي صوت وجرّبه:","No voice for this language, but found "+all.length+" voices. Pick one and test it:")+'</div><select data-v="'+l+'">'+all.map(function(v){return'<option value="'+esc(v.name)+'">'+esc(v.name+" ("+v.lang+")")+'</option>'}).join('')+'</select>';return vsel0(l)}
+function vsel0(l){var a=vl(l),cur=pick(l);return a.length?'<select data-v="'+l+'">'+a.map(function(v){return'<option value="'+esc(v.name)+'"'+(cur&&cur.name==v.name?" selected":"")+">"+esc(v.name+" ("+v.lang+")")+"</option>"}).join("")+"</select>":'<div class="warn">'+(l=="ar"?L("لا يوجد صوت عربي على جهازك. أندرويد: الإعدادات ← تحويل النص إلى كلام ← ثبّت العربية (Google). آيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية (حمّل نسخة Enhanced).","No Arabic voice on this device. Android: Settings > Text-to-speech > install Arabic (Google). iPhone: Settings > Accessibility > Spoken Content > Voices > Arabic (download Enhanced)."):L("لا يوجد صوت إنجليزي.","No English voice found."))+"</div>"}
+function sHTML(){var n=Object.keys(S.log).map(function(k){return[k,S.log[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,5),mx=n.length?n[0][1]:1;
+return"<h2>"+L("إعدادات الأسرة","Family settings")+'</h2><div class="card" style="margin-top:12px"><label>'+L("اللغة","Language")+'</label><div class="seg"><button data-lang="ar" class="'+(en()?"":"on")+'">العربية</button><button data-lang="en" class="'+(en()?"on":"")+'">English</button></div><label>'+L("الطفل","Child")+'</label><div class="seg"><button data-gn="girl" class="'+(S.g=="girl"?"on":"")+'">👧 '+L("بنت","Girl")+'</button><button data-gn="boy" class="'+(S.g=="boy"?"on":"")+'">👦 '+L("ولد","Boy")+'</button></div><label>'+L("اختر الصورة","Choose picture")+'</label><div class="seg big">'+AV[S.g||"girl"].map(function(a){return'<button data-av="'+a+'" class="'+(avatar()==a?"on":"")+'">'+a+"</button>"}).join("")+'</div><label>'+L("الاسم","Name")+'</label><input type="text" id="nm" value="'+esc(S.name)+'" maxlength="20"></div>'+
+'<div class="card"><h3>🔊 '+L("الصوت","Voice")+"</h3><label>"+L("صوت عربي","Arabic voice")+"</label>"+vsel("ar")+'<button class="btn alt" data-tv="ar">'+L("جرّب الصوت العربي","Test Arabic voice")+"</button><label>"+L("صوت إنجليزي","English voice")+"</label>"+vsel("en")+'<button class="btn alt" data-tv="en">'+L("جرّب الصوت الإنجليزي","Test English voice")+'</button><div class="row"><span>'+L("السرعة","Speed")+'</span><input type="range" id="rt" min="0.5" max="1.2" step="0.05" value="'+S.rate+'"></div></div>'+
+'<div class="card"><h3>'+L("الأكثر استخدامًا","Most used")+"</h3>"+(n.length?n.map(function(r){return'<div class="rep"><span>'+esc(r[0])+'</span><i style="width:'+Math.round(r[1]/mx*60)+'%"></i><b>'+r[1]+"</b></div>"}).join(""):'<p class="sub">'+L("ستظهر البيانات عند الاستخدام.","Data appears as the app is used.")+"</p>")+'</div><div class="card"><div class="row"><span>'+L("الاشتراك","Plan")+"</span><b>"+(S.premium?"Plus · "+L(PN[S.premium][0],PN[S.premium][1]):L("مجاني","Free"))+'</b></div><button class="btn" data-pl="1">'+L("الاشتراك في بلس","Get Plus")+'</button></div><button class="btn alt" data-cl="1">'+L("حفظ وإغلاق","Save & close")+"</button>"}
+function settings(){var o=ov(sHTML()),sh=o.querySelector(".sheet");function re(){var nm=o.querySelector("#nm");if(nm)S.name=nm.value.trim();sh.innerHTML=sHTML()}
+o.onclick=function(e){if(e.target==o){S.name=(o.querySelector("#nm")||{value:S.name}).value.trim();save();o.remove();return draw()}var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+if(d.lang){S.lang=d.lang;save();return re()}
+if(d.gn){S.g=d.gn;S.av="";if(!S.cs)setSteps();save();return re()}
+if(d.av){S.av=d.av;save();return re()}
+if(d.tv){return d.tv=="ar"?say("مَرْحَبًا، أَنَا أَقْدِر. أُحِبُّ الْقِصَصَ وَالْأَلْعَاب","","ar"):say("","Hello, I can do it. I love stories and games","en")}
+if(d.pl){o.remove();return paywall()}
+if(d.cl){S.name=o.querySelector("#nm").value.trim();save();o.remove();draw()}};
+window.__rs=re;o.onchange=function(e){var s=e.target;if(s.dataset.v){S.v[s.dataset.v]=s.value;save()}};
+o.oninput=function(e){if(e.target.id=="rt"){S.rate=+e.target.value;save()}}}
+var T1="US CA GB DE FR IT ES NL SE NO DK FI CH AT BE IE AU NZ SA AE KW QA BH OM SG JP KR IL".split(" "),T3="EG PK IN BD ID NG KE MA DZ TN SD YE SY IQ AF NP LK PH VN ET GH TZ UG MM".split(" "),PR={1:[4.99,39.99,79.99],2:[2.99,24.99,49.99],3:[1.99,12.99,24.99]};
+function region(){var r="";try{var m=(navigator.language||"").match(/[-_]([A-Za-z]{2})$/);if(m)r=m[1].toUpperCase();var z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(z=="Africa/Cairo")r="EG";else if(z=="Asia/Riyadh")r="SA"}catch(e){}return r}
+function tier(){var r=region();return T1.indexOf(r)>-1?1:T3.indexOf(r)>-1?3:2}
+function paywall(){var P=PR[tier()],o=ov("<h2>✨ "+L("أنا أقدر بلس","Ana Aqdar Plus")+'</h2><ul class="f"><li>'+L("كل القصص والألعاب","All stories and games")+"</li><li>"+L("بطاقات احتياج بلا حدود","Unlimited need cards")+"</li><li>"+L("أضف بطاقاتك ومهامك","Add your own cards and tasks")+"</li><li>"+L("تقارير للأهل","Parent reports")+"</li><li>"+L("بدون إعلانات","No ads")+"</li></ul>"+
+'<button class="plan" data-p="m"><b>'+L("شهري","Monthly")+"</b><small>"+"$"+P[0]+L(" / شهر · تجربة 7 أيام"," / month · 7-day trial")+'</small></button><button class="plan best" data-p="y"><em>'+L("الأوفر · وفّر ","Best value · save ")+Math.round((1-P[1]/(P[0]*12))*100)+"%"+"</em><b>"+L("سنوي","Yearly")+"</b><small>"+"$"+P[1]+L(" / سنة · تجربة 7 أيام"," / year · 7-day trial")+'</small></button><button class="plan" data-p="l"><b>'+L("مرة واحدة","One time")+"</b><small>"+"$"+P[2]+L(" · مدى الحياة"," · lifetime")+'</small></button><p class="sub" style="text-align:center">'+L("الأسعار بالدولار وتظهر بعملتك عند الدفع. عرض تجريبي: الدفع الحقيقي يُربط لاحقًا.","Prices in USD, shown in your currency at checkout. Demo: real payment is connected later.")+"</p>"+(S.premium?'<button class="btn alt" id="can">'+L("إلغاء التجريبي","Cancel demo plan")+"</button>":""));
+o.onclick=function(e){var p=e.target.closest(".plan");if(p){S.premium=p.dataset.p;save();o.remove();toast(L("تم تفعيل بلس 🎉","Plus activated 🎉"));draw()}else if(e.target.id=="can"){S.premium="";save();o.remove();draw()}else if(e.target==o)o.remove()}}
+function addItem(st){var o=ov("<h2>"+L(st?"مهمة جديدة":"بطاقة جديدة",st?"New task":"New card")+"</h2><label>"+L("إيموجي","Emoji")+'</label><input type="text" id="ce" value="⭐" maxlength="4"><label>'+L("النص","Text")+'</label><input type="text" id="ct" maxlength="30"><button class="btn" id="sv">'+L("إضافة","Add")+"</button>");
+o.querySelector("#sv").onclick=function(){var t=o.querySelector("#ct").value.trim(),e=o.querySelector("#ce").value||"⭐";if(!t)return toast(L("اكتب النص أولًا","Enter text first"));if(st){S.cs=1;S.steps.push({id:Date.now(),e:e,t:t,en:t})}else S.custom.push({e:e,t:t});save();o.remove();draw()}}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){if(window.__rs)window.__rs()}}catch(e){}
+load();if(!S.g)onboard();draw();
+</script>
+<script>if("serviceWorker"in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
+</body>
+</html>
